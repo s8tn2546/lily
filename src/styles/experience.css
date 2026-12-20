@@ -1,0 +1,227 @@
+.experience-root {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(32, 16, 36, 0.42) 0%,
+    rgba(8, 6, 13, 1) 70%
+  );
+}
+
+.canvas-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.intro-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  pointer-events: auto;
+}
+
+.intro-overlay--hidden {
+  pointer-events: none;
+  opacity: 0;
+}
+
+.intro-text-stage {
+  max-width: min(820px, 90vw);
+  text-align: center;
+  cursor: pointer;
+}
+
+.intro-line {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(1.8rem, 4.2vw, 3.6rem);
+  line-height: 1.28;
+  letter-spacing: 0.015em;
+  color: var(--text-primary);
+  text-shadow: 0 0 32px rgba(233, 135, 183, 0.16);
+}
+
+.intro-letter {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+  transition: color 0.4s ease;
+}
+
+.intro-letter--space {
+  width: 0.28em;
+}
+
+.intro-prompt {
+  margin-top: 2.5rem;
+  font-family: var(--sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: opacity 0.6s ease;
+}
+
+.intro-skip {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  background: transparent;
+  border: 1px solid rgba(246, 197, 220, 0.18);
+  color: var(--text-muted);
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.intro-skip:hover {
+  border-color: rgba(246, 197, 220, 0.45);
+  color: var(--text-primary);
+}
+
+.hud-chrome {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.5rem 2rem;
+}
+
+.hud-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.hud-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.hud-title {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.35rem;
+  letter-spacing: 0.18em;
+  color: var(--text-primary);
+}
+
+.hud-subtitle {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hud-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: auto;
+}
+
+.hud-btn {
+  background: rgba(16, 11, 24, 0.62);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(246, 197, 220, 0.18);
+  color: var(--text-primary);
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.55rem 0.9rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.hud-btn:hover {
+  border-color: rgba(233, 135, 183, 0.55);
+  background: rgba(34, 20, 44, 0.78);
+}
+
+.hud-btn--active {
+  border-color: rgba(233, 135, 183, 0.75);
+  color: var(--petal-light);
+}
+
+.hud-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hud-hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.hud-hint strong {
+  color: var(--petal-light);
+  font-weight: 400;
+}
+
+.hud-settings {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background: rgba(16, 11, 24, 0.62);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(246, 197, 220, 0.14);
+  padding: 0.45rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.hud-settings select,
+.hud-settings input[type='range'] {
+  accent-color: var(--petal-primary);
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  border: none;
+  outline: none;
+}
+
+.hud-settings select {
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .hud-chrome {
+    padding: 1rem;
+  }
+
+  .hud-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
